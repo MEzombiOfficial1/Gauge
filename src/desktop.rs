@@ -26,6 +26,12 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
         painted: Instant::now(),
     };
     events.run_app(&mut desktop)?;
+    if let Some(frame) = desktop.frame.as_mut()
+        && frame.app.p.updates
+        && frame.app.updater.ready()
+    {
+        let _ = frame.app.updater.install(false, &[]);
+    }
     Ok(())
 }
 struct Desktop {
@@ -193,6 +199,13 @@ impl ApplicationHandler<Instant> for Desktop {
         self.next = Some(self.next.map_or(at, |n| n.min(at)))
     }
     fn about_to_wait(&mut self, events: &ActiveEventLoop) {
+        if let Some(f) = &mut self.frame {
+            let ready = f.app.updater.ready();
+            f.app.updater.poll(&self.ctx, f.app.p.updates);
+            if !ready && f.app.updater.ready() {
+                self.next = Some(Instant::now())
+            }
+        }
         if let Some(t) = self.next
             && let Some(f) = &self.frame
         {

@@ -6,7 +6,9 @@ mod monitor;
 mod motion;
 mod native;
 mod performance;
+mod release;
 mod table;
+mod update;
 mod views;
 use actions::{Command, Dialog};
 use chrome::{Colors, row, tool};
@@ -39,6 +41,7 @@ fn config() -> std::path::PathBuf {
 #[derive(serde::Serialize, serde::Deserialize, PartialEq, Clone)]
 #[serde(default)]
 struct Prefs {
+    updates: bool,
     light: bool,
     reduce: bool,
     tempo: f32,
@@ -53,6 +56,7 @@ struct Prefs {
 impl Default for Prefs {
     fn default() -> Self {
         Self {
+            updates: true,
             light: false,
             reduce: false,
             tempo: 1.,
@@ -108,6 +112,7 @@ fn fonts(ctx: &Context) {
     ctx.set_fonts(fonts)
 }
 struct App {
+    updater: update::Updater,
     p: Prefs,
     page: usize,
     query: String,
@@ -148,6 +153,7 @@ impl App {
             ctx.send_viewport_cmd(ViewportCommand::WindowLevel(WindowLevel::AlwaysOnTop))
         }
         let mut app = Self {
+            updater: Default::default(),
             feed,
             p,
             page,
@@ -367,8 +373,17 @@ impl App {
             let r = ui.available_rect_before_wrap();
             let foot = Rect::from_min_max(pos2(r.left(), r.bottom() - 27.), r.max);
             row(ui, foot, |ui| {
+                if self.updater.ready() {
+                    if ui.button("Restart To Update").animated(ui).clicked() {
+                        self.updater.restart(ui.ctx())
+                    }
+                    ui.weak(&self.updater.message);
+                    return;
+                }
                 let now = ui.input(|i| i.time);
-                let status = if let Some((s, end)) = &self.toast
+                let status = if self.updater.busy() {
+                    self.updater.message.clone()
+                } else if let Some((s, end)) = &self.toast
                     && now < *end
                 {
                     s.clone()

@@ -1,14 +1,14 @@
 Unicode true
 !include "MUI2.nsh"
 Name "Gauge"
-OutFile "Gauge-1.0.1-x64.exe"
+OutFile "Gauge-1.1.0-x64.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\Gauge"
 SetCompressor /SOLID lzma
-VIProductVersion "1.0.1.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey "ProductName" "Gauge"
 VIAddVersionKey "FileDescription" "Gauge Setup"
-VIAddVersionKey "FileVersion" "1.0.1"
+VIAddVersionKey "FileVersion" "1.1.0"
 VIAddVersionKey "LegalCopyright" "Gauge contributors"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Gauge.exe"
@@ -29,7 +29,7 @@ Section
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\Gauge.lnk" "$INSTDIR\Gauge.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Gauge" "DisplayName" "Gauge"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Gauge" "DisplayVersion" "1.0.1"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Gauge" "DisplayVersion" "1.1.0"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Gauge" "DisplayIcon" "$INSTDIR\Gauge.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Gauge" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd

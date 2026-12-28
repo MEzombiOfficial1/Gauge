@@ -638,6 +638,7 @@ impl App {
                     .step_by(0.1),
             );
             ui.add_space(10.);
+            self.updater.controls(ui, &mut self.p.updates);
             ui.weak("Ctrl+F   Search     Ctrl+N   Run task     Space   Pause     F5   Refresh");
             ui.weak(format!(
                 "Gauge {}     ·     64-bit Windows",

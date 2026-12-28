@@ -2,7 +2,7 @@
 
 A small task manager for 64-bit Windows 10 and 11. Gauge uses a Windows 11 style sidebar on both systems, with the rounded frame and Fredoka One lettering from [Folio](https://github.com/MEzombiOfficial1/Folio).
 
-[Download the installer](https://github.com/MEzombiOfficial1/Gauge/releases/download/v1.0.1/Gauge-1.0.1-x64.exe) · [Portable ZIP](https://github.com/MEzombiOfficial1/Gauge/releases/latest/download/Gauge-portable.zip)
+[Download the installer](https://github.com/MEzombiOfficial1/Gauge/releases/download/v1.1.0/Gauge-1.1.0-x64.exe) · [Portable ZIP](https://github.com/MEzombiOfficial1/Gauge/releases/latest/download/Gauge-portable.zip)
 
 Setup installs Gauge for your account and adds it to Start. For the portable version, extract the ZIP and open Gauge.exe. Both builds are unsigned. Windows Task Manager stays available.
 
@@ -32,6 +32,12 @@ cargo build --release --locked
 makensis setup.nsi
 ```
 
-The executable is in `target/release/gauge.exe`. NSIS writes `Gauge-1.0.1-x64.exe` to the project root.
+The executable is in `target/release/gauge.exe`. NSIS writes `Gauge-1.1.0-x64.exe` to the project root.
 
 Gauge is MIT licensed. See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY.txt) and the [Fredoka One license](assets/OFL.txt).
+
+## Updates
+
+Automatic updates check GitHub after startup and every five minutes. Turn them off in Settings or use **Check now** for a manual check. The app verifies the download size and SHA-256 digest against GitHub release metadata. Choose **Restart To Update** to apply a new version immediately or exit normally to apply it on close.
+
+Include the standalone `Gauge.exe` alongside the installer in each stable GitHub release.

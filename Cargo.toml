@@ -1,17 +1,20 @@
 [package]
 name = "gauge"
-version = "1.0.1"
+version = "1.1.0"
 license = "MIT"
 edition = "2024"
 
 [dependencies]
+sha2 = "0.10"
+semver = "1"
+tempfile = "3"
 egui = "0.33.3"
 egui-winit = {version = "0.33.3",default-features=false,features=["clipboard"]}
 egui_software_backend = {version="=0.0.2",default-features=false,features=["std"]}
 winit="0.30.13"
 sysinfo = {version = "0.40.5", default-features=false, features=["system","network","disk","gpu","user"]}
 windows-registry = "0.101"
-windows-sys = {version="0.61.2",features=["Win32_Foundation","Win32_System_Threading","Win32_System_Services","Win32_System_RemoteDesktop","Win32_System_SystemInformation","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_Graphics_Gdi","Win32_Security","Win32_System_Com","Win32_System_Registry","Win32_System_Diagnostics_ToolHelp","Win32_Storage_FileSystem"]}
+windows-sys = {version="0.61.2",features=["Win32_Networking_WinHttp", "Win32_Foundation","Win32_System_Threading","Win32_System_Services","Win32_System_RemoteDesktop","Win32_System_SystemInformation","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_Graphics_Gdi","Win32_Security","Win32_System_Com","Win32_System_Registry","Win32_System_Diagnostics_ToolHelp","Win32_Storage_FileSystem"]}
 serde = {version="1", features=["derive"]}
 serde_json="1"
 rfd = "0.15"
