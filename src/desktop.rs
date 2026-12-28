@@ -155,6 +155,7 @@ impl ApplicationHandler<Instant> for Desktop {
             .with_has_shadow(false);
         let w = egui_winit::create_window(&self.ctx, events, &view)
             .expect("Cannot create Gauge window");
+        super::frame::install(&w);
         let input = egui_winit::State::new(
             self.ctx.clone(),
             ViewportId::ROOT,

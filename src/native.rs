@@ -286,13 +286,15 @@ pub fn icon(path: &str) -> Option<Vec<u8>> {
             return None;
         }
         let dc = CreateCompatibleDC(null_mut());
-        let mut info = BITMAPINFO::default();
-        info.bmiHeader = BITMAPINFOHEADER {
-            biSize: size_of::<BITMAPINFOHEADER>() as u32,
-            biWidth: 32,
-            biHeight: -32,
-            biPlanes: 1,
-            biBitCount: 32,
+        let info = BITMAPINFO {
+            bmiHeader: BITMAPINFOHEADER {
+                biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                biWidth: 32,
+                biHeight: -32,
+                biPlanes: 1,
+                biBitCount: 32,
+                ..Default::default()
+            },
             ..Default::default()
         };
         let mut bits = null_mut();
@@ -303,10 +305,11 @@ pub fn icon(path: &str) -> Option<Vec<u8>> {
             if DrawIconEx(dc, 0, 0, data.hIcon, 32, 32, 0, null_mut(), DI_NORMAL) != 0 {
                 GdiFlush();
                 let mut bytes = std::slice::from_raw_parts(bits as *const u8, 4096).to_vec();
-                for p in bytes.chunks_exact_mut(4) {
+                let pixels = bytes.as_chunks_mut::<4>().0;
+                for p in pixels.iter_mut() {
                     p.swap(0, 2)
                 }
-                if bytes.chunks_exact(4).any(|p| p[3] != 0) {
+                if pixels.iter().any(|p| p[3] != 0) {
                     result = Some(bytes)
                 }
             }

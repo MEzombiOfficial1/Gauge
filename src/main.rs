@@ -1,6 +1,7 @@
 #![windows_subsystem = "windows"]
 mod actions;
 mod chrome;
+mod frame;
 mod monitor;
 mod motion;
 mod native;
